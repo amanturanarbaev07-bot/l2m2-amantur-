@@ -15,6 +15,10 @@
 - Настроили переход между экранами.
 
 
-## Screenshot
+## Screenshots
 
-![App screenshot](lib/screenshots/Screenshot%202026-12-17%20at%2022.13.03.png)
+<p align="center">
+  <img src="lib/screenshots/photo-1.png" width="30%" />
+  <img src="lib/screenshots/photo-2.png" width="30%" />
+  <img src="lib/screenshots/photo-3.png" width="30%" />
+</p>
