@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:l2m2/models/product.dart';
 import 'package:l2m2/theme/app_colors.dart';
@@ -38,7 +39,9 @@ class _ProductCardState extends State<ProductCard> {
   void _showPrice() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Price: \$${widget.product.price.toStringAsFixed(2)}'),
+        content: Text(
+          'Цена: ${widget.product.price.round()} сом',
+        ),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -47,6 +50,7 @@ class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
@@ -58,62 +62,75 @@ class _ProductCardState extends State<ProductCard> {
           child: Row(
             children: [
               GestureDetector(
-                  onDoubleTap: _toggleLike,
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.mint,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      product.description,
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  )),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+                onDoubleTap: _toggleLike,
+                child: Container(
+                  width: 80,
+                  height: 80,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.mint,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
                     product.emoji,
-                    style: const TextStyle(
-                      fontSize: 40,
-                    ),
+                    style: const TextStyle(fontSize: 40),
                   ),
-                  Text(
-                    product.name,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${product.price.round()} сом',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: AppColors.green,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.remove),
-                        onPressed: _remove,
+                ),
+              ),
+
+              const SizedBox(width: 12),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      product.name,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
                       ),
-                      Text('$_count'),
-                      IconButton(
-                        icon: const Icon(Icons.add),
-                        onPressed: _add,
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    Text(
+                      product.description,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey,
                       ),
-                    ],
-                  ),
-                ],
-              ))
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    Text(
+                      '${product.price.round()} сом',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: AppColors.green,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.remove),
+                          onPressed: _remove,
+                        ),
+                        Text('$_count'),
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          onPressed: _add,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
