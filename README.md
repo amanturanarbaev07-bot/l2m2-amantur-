@@ -14,3 +14,7 @@
 - Добавили кнопку «Добавить в корзину».
 - Настроили переход между экранами.
 
+
+## Screenshot
+
+![App screenshot](lib/screenshots/Screenshot%202026-12-17%20at%2022.13.03.png)
