@@ -92,7 +92,7 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '\$${product.price.toStringAsFixed(2)}',
+                    '${product.price.round()} сом',
                     style: const TextStyle(
                       fontSize: 16,
                       color: AppColors.green,
