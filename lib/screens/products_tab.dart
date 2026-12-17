@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:l2m2/data/products.dart';
-import 'package:l2m2/widgets/product.dart';
+import 'package:l2m2/widgets/product_card.dart';
 
 class ProductsTab extends StatelessWidget {
   const ProductsTab({super.key});
