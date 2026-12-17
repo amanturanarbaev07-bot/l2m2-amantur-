@@ -78,6 +78,12 @@ class _ProductCardState extends State<ProductCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
+                    product.emoji,
+                    style: const TextStyle(
+                      fontSize: 40,
+                    ),
+                  ),
+                  Text(
                     product.name,
                     style: const TextStyle(
                       fontSize: 18,
