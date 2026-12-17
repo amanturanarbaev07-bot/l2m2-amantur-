@@ -6,21 +6,23 @@ import 'package:l2m2/widgets/page_dots.dart';
 const _slides = [
   PromoSlide(
     title: "Яблоки — скидка 20%!",
-    description: "Свежесть каждый день! Сочные и сладкие яблоки для всей семьи.",
-    text: "	Попробуйте наши свежие яблоки!",
-    color: AppColors.green,
+    description:
+        "Свежесть каждый день! Сочные и сладкие яблоки для всей семьи.",
+    text: "Попробуйте наши свежие яблоки!",
+    gradientColors: [AppColors.appleDark, AppColors.red],
   ),
   PromoSlide(
     title: "Бананы — скидка 30%!",
     description: "Сладкое удовольствие! Спелые бананы для полезного перекуса.",
     text: "Покупайте любимые фрукты выгоднее!",
-    color: AppColors.mint,
+    gradientColors: [AppColors.bananaDark, AppColors.banana],
   ),
   PromoSlide(
-      title: "Молоко — скидка 40%!",
-      description: "Польза в каждом стакане! Натуральное коровье молоко.",
-      text: "Не пропустите выгодное предложение!",
-      color: AppColors.red)
+    title: "Молоко — скидка 40%!",
+    description: "Польза в каждом стакане! Натуральное коровье молоко.",
+    text: "Не пропустите выгодное предложение!",
+    gradientColors: [AppColors.milkDark, AppColors.milk],
+  ),
 ];
 
 class PromoTab extends StatefulWidget {

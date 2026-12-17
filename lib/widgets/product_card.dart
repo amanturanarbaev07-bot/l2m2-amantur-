@@ -1,10 +1,13 @@
-
 import 'package:flutter/material.dart';
 import 'package:l2m2/models/product.dart';
 import 'package:l2m2/theme/app_colors.dart';
+import 'package:l2m2/screens/product_deteil_screen.dart';
 
 class ProductCard extends StatefulWidget {
-  const ProductCard({super.key, required this.product});
+  const ProductCard({
+    super.key,
+    required this.product,
+  });
 
   final Product product;
 
@@ -13,22 +16,7 @@ class ProductCard extends StatefulWidget {
 }
 
 class _ProductCardState extends State<ProductCard> {
-  int _count = 0;
   bool _isLiked = false;
-
-  void _add() {
-    setState(() {
-      _count++;
-    });
-  }
-
-  void _remove() {
-    setState(() {
-      if (_count > 0) {
-        _count--;
-      }
-    });
-  }
 
   void _toggleLike() {
     setState(() {
@@ -36,27 +24,25 @@ class _ProductCardState extends State<ProductCard> {
     });
   }
 
-  void _showPrice() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Цена: ${widget.product.price.round()} сом',
-        ),
-        duration: const Duration(seconds: 2),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
 
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: _showPrice,
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ProductDetailsScreen(
+                product: product,
+              ),
+            ),
+          );
+        },
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -68,8 +54,12 @@ class _ProductCardState extends State<ProductCard> {
                   height: 80,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.mint,
-                    borderRadius: BorderRadius.circular(16),
+                    shape: BoxShape.circle,
+                    color: AppColors.background,
+                    border: Border.all(
+                      color: AppColors.accent,
+                      width: 2,
+                    ),
                   ),
                   child: Text(
                     product.emoji,
@@ -77,9 +67,7 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,44 +77,25 @@ class _ProductCardState extends State<ProductCard> {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
+                        color: AppColors.text,
                       ),
                     ),
-
                     const SizedBox(height: 4),
-
                     Text(
                       product.description,
                       style: const TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey,
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
                       ),
                     ),
-
-                    const SizedBox(height: 4),
-
+                    const SizedBox(height: 8),
                     Text(
-                      '${product.price.round()} сом',
+                      '${product.price} сом',
                       style: const TextStyle(
                         fontSize: 16,
-                        color: AppColors.green,
                         fontWeight: FontWeight.bold,
+                        color: AppColors.accent,
                       ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.remove),
-                          onPressed: _remove,
-                        ),
-                        Text('$_count'),
-                        IconButton(
-                          icon: const Icon(Icons.add),
-                          onPressed: _add,
-                        ),
-                      ],
                     ),
                   ],
                 ),

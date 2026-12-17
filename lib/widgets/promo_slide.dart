@@ -4,14 +4,14 @@ class PromoSlide extends StatelessWidget {
   final String title;
   final String description;
   final String text;
-  final Color color;
+  final List<Color> gradientColors;
 
   const PromoSlide({
     super.key,
     required this.title,
     required this.description,
     required this.text,
-    required this.color,
+    required this.gradientColors,
   });
 
   @override
@@ -20,9 +20,12 @@ class PromoSlide extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(16),
-      ),
+          gradient: LinearGradient(
+            colors: gradientColors,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

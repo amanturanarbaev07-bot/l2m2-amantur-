@@ -17,7 +17,7 @@ class PageDots extends StatelessWidget {
           width: i == current ? 24 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: i == current ? AppColors.green : AppColors.grey,
+            color: i == current ? AppColors.accent : AppColors.grey,
             borderRadius: BorderRadius.circular(4),
           ),
         )

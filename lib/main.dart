@@ -15,7 +15,8 @@ class BazarchikApp extends StatelessWidget {
       title: 'Bazarchik',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorSchemeSeed: AppColors.green,
+        colorSchemeSeed: AppColors.accent,
+        brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.background,
       ),
       home: const HomeScreen(),
