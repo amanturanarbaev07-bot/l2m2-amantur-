@@ -5,21 +5,21 @@ import 'package:l2m2/widgets/page_dots.dart';
 
 const _slides = [
   PromoSlide(
-    title: "Timur 20%",
-    description: "Description for Timur 20%",
-    text: "Text for Timur 20%",
+    title: "Яблоки — скидка 20%!",
+    description: "Свежесть каждый день! Сочные и сладкие яблоки для всей семьи.",
+    text: "	Попробуйте наши свежие яблоки!",
     color: AppColors.green,
   ),
   PromoSlide(
-    title: "Timur 30%",
-    description: "Description for Timur 30%",
-    text: "Text for Timur 30%",
+    title: "Бананы — скидка 30%!",
+    description: "Сладкое удовольствие! Спелые бананы для полезного перекуса.",
+    text: "Покупайте любимые фрукты выгоднее!",
     color: AppColors.mint,
   ),
   PromoSlide(
-      title: "Timur 40%",
-      description: "Description for Timur 40%",
-      text: "Text for Timur 40%",
+      title: "Молоко — скидка 40%!",
+      description: "Польза в каждом стакане! Натуральное коровье молоко.",
+      text: "Не пропустите выгодное предложение!",
       color: AppColors.red)
 ];
 
