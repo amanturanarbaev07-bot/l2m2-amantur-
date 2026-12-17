@@ -2,30 +2,49 @@ import 'package:l2m2/models/product.dart';
 
 const products = [
   Product(
-    name: "Apple",
+    name: "Яблоки",
     price: 60,
-    description: "Fresh and juicy apples, perfect for a healthy snack.",
+    description: "Мощное.",
   ),
   Product(
-    name: "Banana",
+    name: "Банан",
     price: 40,
-    description: "Ripe bananas, rich in potassium and great for smoothies.",
+    description: "Желтый.",
   ),
   Product(
-    name: "Orange",
+    name: "Молоко",
     price: 50,
     description:
-        "Sweet and tangy oranges, packed with vitamin C for a refreshing boost.",
+        "Коровье.",
   ),
   Product(
-    name: "10 years old boy",
+    name: "Картофель",
     price: 200,
-    description: "A young boy who is 10 years old.",
+    description: "Сочный.",
   ),
   Product(
-    name: "Timur",
+    name: "Морковь",
     price: 181,
     description:
-        "Timur is a 10-year-old boy who loves to play soccer and read books. He is curious, energetic, and enjoys spending time with his friends and family.",
+        "Полность оранжевый прям как с теплецы.",
   ),
+  Product(
+    name: "Огурцы",
+    price: 181,
+    description:
+        "прям для салата.",
+  ),
+  Product(
+    name: "Помидоры",
+    price: 181,
+    description:
+        "Красные как твой кровь.",
+  ),
+  Product(
+    name: "Сыр",
+    price: 181,
+    description:
+        "Много дырок",
+  ),
+  
 ];
