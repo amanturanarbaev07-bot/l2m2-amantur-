@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:l2m2/models/product.dart';
 import 'package:l2m2/theme/app_colors.dart';
-import 'package:l2m2/screens/product_deteil_screen.dart';
+import 'package:l2m2/screens/home/product_deteil_screen.dart';
 
 class ProductCard extends StatefulWidget {
   const ProductCard({

@@ -1,12 +1,11 @@
-
 import 'package:flutter/material.dart';
 
 class AppColors {
-  
   static const accent = Color(0xFFFFB300);
   static const card = Color(0xFF1E1E1E);
   static const grey = Color(0xFFE0D7C6);
   static const background = Color(0xFF121212);
+  static const backgroundForText = Color.fromARGB(255, 23, 23, 23);
   static const red = Color(0xFFF01E2C);
   static const text = Color(0xFFFFFFFF);
   static const textSecondary = Color(0xFF9E9E9E);
