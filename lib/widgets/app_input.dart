@@ -21,7 +21,7 @@ class AppInput extends StatefulWidget {
 }
 
 class _AppInputState extends State<AppInput> {
-  bool _hidePassword = false;
+  bool _hidePassword = true;
 
   @override
   Widget build(BuildContext context) {
