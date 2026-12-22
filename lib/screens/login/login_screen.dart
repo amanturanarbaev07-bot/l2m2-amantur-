@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:l2m2/screens/home/home_screen.dart';
 import 'package:l2m2/screens/register/register_screen.dart';
+import 'package:l2m2/screens/terms/terms_screen.dart';
 import 'package:l2m2/theme/app_colors.dart';
 import 'package:l2m2/widgets/app_input.dart';
 import 'package:l2m2/data/auth.dart';
@@ -28,7 +30,11 @@ class _LoginScreenState extends State<LoginScreen> {
     bool success = Auth.login(emailController.text, passwordController.text);
 
     if (success) {
-      //Navigation
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        (route) => false,
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Wrong email or password dumbAss")));

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:l2m2/screens/terms/terms_screen.dart';
 import 'package:l2m2/theme/app_colors.dart';
 import 'package:l2m2/widgets/app_input.dart';
 import 'package:l2m2/models/user.dart';
@@ -21,6 +22,7 @@ class _RegisterScreen extends State<RegisterScreen> {
   bool _hidePassword = true;
   bool _hideReaeatedPassword = true;
   int passwordStrength = 0;
+  bool _acceptedTerms = false;
 
   @override
   void dispose() {
@@ -101,12 +103,26 @@ class _RegisterScreen extends State<RegisterScreen> {
     return null;
   }
 
-  void _openTerms() {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text("here is your terms")));
+  Future<void> _openTerms() async {
+    final result = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const TermsScreen(),
+        ));
+
+    if (result == true) {
+      setState(() {
+        _acceptedTerms = true;
+      });
+    }
   }
 
   void _submit() {
+    if (!_acceptedTerms) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text("accept terms you SOB")));
+      return;
+    }
     if (!_formKey.currentState!.validate()) return;
 
     if (passwordStrength < 3) {
@@ -279,7 +295,13 @@ class _RegisterScreen extends State<RegisterScreen> {
                                     color: AppColors.accent,
                                     fontWeight: FontWeight.bold)),
                           ))
-                    ]))
+                    ])),
+                CheckboxListTile(
+                  value: _acceptedTerms,
+                  onChanged: null,
+                  title: const Text("I accepting the terms"),
+                  controlAffinity: ListTileControlAffinity.leading,
+                )
               ],
             ),
           ),
