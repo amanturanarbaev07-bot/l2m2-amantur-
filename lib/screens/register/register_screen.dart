@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:l2m2/theme/app_colors.dart';
+import 'package:l2m2/widgets/app_input.dart';
+import 'package:l2m2/models/user.dart';
+import 'package:l2m2/data/auth.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -16,6 +19,8 @@ class _RegisterScreen extends State<RegisterScreen> {
   final _phoneController = TextEditingController();
   final _repetPassowdController = TextEditingController();
   bool _hidePassword = true;
+  bool _hideReaeatedPassword = true;
+  int passwordStrength = 0;
 
   @override
   void dispose() {
@@ -43,13 +48,47 @@ class _RegisterScreen extends State<RegisterScreen> {
     return null;
   }
 
+  int _checkPasswordStrength(String value) {
+    final password = (value).trim();
+
+    bool hasUppercase = RegExp(r'[A-Z]').hasMatch(password);
+    bool hasLowercase = RegExp(r'[a-z]').hasMatch(password);
+    int score = 0;
+    if (password.length >= 8) {
+      score++;
+    }
+    if (hasUppercase && hasLowercase) {
+      score++;
+    }
+    if (RegExp(r'[0-9]').hasMatch(password)) {
+      score++;
+    }
+
+    return score;
+  }
+
   String? _validateRepeatedPassword(String? value) {
-    if (value == null || value.isEmpty) {
+    final repaetedPassword = (value ?? "").trim();
+    if (repaetedPassword.isEmpty) {
       return "Write your password DumbAss";
     }
-    if (value != _paswordController.text) {
+    if (repaetedPassword != _paswordController.text) {
       return "Your password doesn't match BLIND";
     }
+    return null;
+  }
+
+  String? _validatePhone(String? value) {
+    final phone = (value ?? "").replaceAll(' ', '').trim();
+
+    if (phone.isEmpty) {
+      return 'Enter your phone number';
+    }
+
+    if (!RegExp(r'^\+996\d{9}$').hasMatch(phone)) {
+      return 'Enter a valid phone number (+996 followed by 9 digits)';
+    }
+
     return null;
   }
 
@@ -69,8 +108,35 @@ class _RegisterScreen extends State<RegisterScreen> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text("Registrated Succesfully, ${_nameController.text}!")));
+
+    if (passwordStrength < 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Password must be strong!')),
+      );
+      return;
+    }
+
+    final user = User(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      phone: _phoneController.text.trim(),
+      password: _paswordController.text,
+    );
+
+    bool success = Auth.register(user);
+
+    if (!success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('This email is already exist'),
+        ),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Welcome, ${user.name}!')),
+    );
   }
 
   @override
@@ -91,30 +157,41 @@ class _RegisterScreen extends State<RegisterScreen> {
                   shadowColor: AppColors.milkDark,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                TextFormField(
-                  controller: _emailController,
-                  validator: _validateEmail,
-                  decoration: InputDecoration(
-                      labelText: "email",
-                      hintText: "example@gmail.com",
-                      prefixIcon: Icon(Icons.email)),
-                ),
+                AppInput(
+                    label: 'email',
+                    controller: _emailController,
+                    hintText: 'example@gmail.com',
+                    prefixIcon: Icon(Icons.email),
+                    validator: _validateEmail),
                 SizedBox(
                   height: 12,
                 ),
-                TextFormField(
+                AppInput(
                     controller: _nameController,
                     validator: _validateName,
-                    decoration: InputDecoration(
-                        labelText: "Name",
-                        hintText: "Ivan Zolo",
-                        prefixIcon: Icon(Icons.person))),
+                    label: "Name",
+                    hintText: "Ivan Zolo",
+                    prefixIcon: Icon(Icons.person)),
+                SizedBox(
+                  height: 12,
+                ),
+                AppInput(
+                    controller: _phoneController,
+                    validator: _validatePhone,
+                    label: "Phone",
+                    hintText: "+996 (555) 12-34-56 ",
+                    prefixIcon: Icon(Icons.phone)),
                 SizedBox(
                   height: 12,
                 ),
                 TextFormField(
                   controller: _paswordController,
                   validator: _validatePassword,
+                  onChanged: (value) {
+                    setState(() {
+                      passwordStrength = _checkPasswordStrength(value);
+                    });
+                  },
                   obscureText: _hidePassword,
                   decoration: InputDecoration(
                       labelText: "Password",
@@ -128,6 +205,43 @@ class _RegisterScreen extends State<RegisterScreen> {
                             ? Icons.visibility
                             : Icons.visibility_off),
                       )),
+                ),
+                SizedBox(
+                  height: 12,
+                ),
+                TextFormField(
+                  controller: _repetPassowdController,
+                  validator: _validateRepeatedPassword,
+                  obscureText: _hideReaeatedPassword,
+                  decoration: InputDecoration(
+                      labelText: "Password",
+                      hintText: "Enter your password",
+                      prefixIcon: Icon(Icons.lock),
+                      suffixIcon: IconButton(
+                        onPressed: () => setState(() {
+                          _hideReaeatedPassword = !_hideReaeatedPassword;
+                        }),
+                        icon: Icon(_hideReaeatedPassword
+                            ? Icons.visibility
+                            : Icons.visibility_off),
+                      )),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  passwordStrength == 0
+                      ? 'Password strength: None'
+                      : passwordStrength == 1
+                          ? 'Password strength: Weak'
+                          : passwordStrength == 2
+                              ? 'Password strength: Medium'
+                              : 'Password strength: Strong',
+                  style: TextStyle(
+                    color: passwordStrength == 3
+                        ? Colors.green
+                        : passwordStrength == 2
+                            ? Colors.orange
+                            : Colors.red,
+                  ),
                 ),
                 SizedBox(
                   height: 20,

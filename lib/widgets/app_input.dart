@@ -3,7 +3,7 @@ import 'package:l2m2/theme/app_colors.dart';
 
 class AppInput extends StatefulWidget {
   final String label;
-  final IconData icon;
+  final IconData? icon;
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final bool isPassword;
@@ -14,7 +14,7 @@ class AppInput extends StatefulWidget {
   const AppInput(
       {super.key,
       required this.label,
-      required this.icon,
+      this.icon,
       required this.controller,
       this.validator,
       this.isPassword = false,
@@ -57,7 +57,7 @@ class _AppInputState extends State<AppInput> {
                 : widget.suffixIcon,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
             filled: true,
-            fillColor: AppColors.text),
+            fillColor: AppColors.background),
       ),
     );
   }
