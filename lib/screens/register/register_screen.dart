@@ -5,7 +5,7 @@ class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<StatefulWidget> createState() => _RegisterScreen();
+  State<RegisterScreen> createState() => _RegisterScreen();
 }
 
 class _RegisterScreen extends State<RegisterScreen> {
@@ -13,6 +13,8 @@ class _RegisterScreen extends State<RegisterScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _paswordController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _repetPassowdController = TextEditingController();
   bool _hidePassword = true;
 
   @override
@@ -20,6 +22,8 @@ class _RegisterScreen extends State<RegisterScreen> {
     _nameController.dispose();
     _emailController.dispose();
     _paswordController.dispose();
+    _repetPassowdController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -36,6 +40,16 @@ class _RegisterScreen extends State<RegisterScreen> {
     if (password.length < 8) return "Your is too short";
     if (!password.contains(RegExp((r'[A-Za-z]')))) return "add Latin letter";
 
+    return null;
+  }
+
+  String? _validateRepeatedPassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return "Write your password DumbAss";
+    }
+    if (value != _paswordController.text) {
+      return "Your password doesn't match BLIND";
+    }
     return null;
   }
 

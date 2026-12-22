@@ -7,6 +7,9 @@ class AppInput extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final bool isPassword;
+  final String? hintText;
+  final Widget? suffixIcon;
+  final Widget? prefixIcon;
 
   const AppInput(
       {super.key,
@@ -14,7 +17,10 @@ class AppInput extends StatefulWidget {
       required this.icon,
       required this.controller,
       this.validator,
-      this.isPassword = false});
+      this.isPassword = false,
+      this.hintText,
+      this.suffixIcon,
+      this.prefixIcon});
 
   @override
   State<AppInput> createState() => _AppInputState();
@@ -34,24 +40,24 @@ class _AppInputState extends State<AppInput> {
         validator: widget.validator,
         obscureText: widget.isPassword && _hidePassword,
         decoration: InputDecoration(
+            hintText: widget.hintText,
             labelText: widget.label,
-            prefixIcon: Icon(widget.icon),
+            prefixIcon: widget.prefixIcon ?? Icon(widget.icon),
             suffixIcon: widget.isPassword
                 ? IconButton(
-                    icon: Icon(_hidePassword
-                        ? Icons.visibility_off
-                        : Icons.visibility),
+                    icon: Icon(
+                      _hidePassword ? Icons.visibility_off : Icons.visibility,
+                    ),
                     onPressed: () {
                       setState(() {
                         _hidePassword = !_hidePassword;
                       });
                     },
                   )
-                : null,
-            border:
-                OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
-                filled: true,
-                fillColor: AppColors.text),
+                : widget.suffixIcon,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+            filled: true,
+            fillColor: AppColors.text),
       ),
     );
   }
