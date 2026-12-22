@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:l2m2/data/auth.dart';
 import 'package:l2m2/screens/home/about_tab.dart';
 import 'package:l2m2/screens/home/products_tab.dart';
 import 'package:l2m2/screens/home/promo_tab.dart';
-import 'package:l2m2/screens/register/register_screen.dart';
+import 'package:l2m2/screens/login/login_screen.dart';
+import 'package:l2m2/screens/profile/profile_screen.dart';
 import 'package:l2m2/theme/app_colors.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -17,19 +19,27 @@ class HomeScreen extends StatelessWidget {
           title: const Text('Базарчик'),
           actions: [
             IconButton(
-                onPressed: () {
+              onPressed: () {
+                if (Auth.current == null) {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => RegisterScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const LoginScreen(),
+                    ),
                   );
-                },
-                icon: const Icon(Icons.person)),
-
-                // IconButton(onPressed: (){
-                //   Navigator.push(context, MaterialPageRoute(builder: (context) => RegisterScreen()));
-                // }, icon: const Icon(Icons.percent))
-
-               
+                } else {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ProfileScreen(
+                        user: Auth.current!,
+                      ),
+                    ),
+                  );
+                }
+              },
+              icon: const Icon(Icons.person),
+            ),
           ],
           bottom: const TabBar(
             labelColor: AppColors.accent,

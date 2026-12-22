@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:l2m2/screens/home/home_screen.dart';
 import 'package:l2m2/screens/terms/terms_screen.dart';
 import 'package:l2m2/theme/app_colors.dart';
 import 'package:l2m2/widgets/app_input.dart';
@@ -150,9 +151,13 @@ class _RegisterScreen extends State<RegisterScreen> {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Welcome, ${user.name}!')),
-    );
+    Navigator.pushAndRemoveUntil(
+  context,
+  MaterialPageRoute(
+    builder: (context) => const HomeScreen(),
+  ),
+  (route) => false,
+);
   }
 
   @override
